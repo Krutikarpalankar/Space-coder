@@ -70,23 +70,45 @@ public class TestCaseServiceImpl  implements TestCaseService{
 		
 	}
 
+//	@Override
+//	public TestCaseResponseDTO getTestCaseById(Long testCaseId) {
+//		// TODO Auto-generated method stub
+//		TestCases testCase = trepo.findById(testCaseId).orElse(null);
+//
+//	    if (testCase == null) {
+//	        throw new RuntimeException("Test case not found");
+//	    }
+//	    return convertToDTO(testCase);
+//	}
+	
 	@Override
 	public TestCaseResponseDTO getTestCaseById(Long testCaseId) {
-		// TODO Auto-generated method stub
-		TestCases testCase = trepo.findById(testCaseId).orElse(null);
 
-	    if (testCase == null) {
+	    TestCases testCase = trepo.findById(testCaseId)
+	            .orElseThrow(() -> new RuntimeException("Test case not found"));
+
+	    if (Boolean.TRUE.equals(testCase.getIsHidden())) {
 	        throw new RuntimeException("Test case not found");
 	    }
+
 	    return convertToDTO(testCase);
 	}
-
+//	@Override
+//	public List<TestCaseResponseDTO> getAllTestCases() {
+//		// TODO Auto-generated method stub
+//		return trepo.findAll().stream().map(this::convertToDTO).collect(Collectors.toList());
+//	}
+//  
 	@Override
 	public List<TestCaseResponseDTO> getAllTestCases() {
-		// TODO Auto-generated method stub
-		return trepo.findAll().stream().map(this::convertToDTO).collect(Collectors.toList());
+
+	    return trepo.findAll()
+	            .stream()
+	            .filter(testcase -> !Boolean.TRUE.equals(testcase.getIsHidden()))
+	            .map(this::convertToDTO)
+	            .collect(Collectors.toList());
 	}
-  
+	
 	private TestCaseResponseDTO convertToDTO(TestCases testcase) {
 		 TestCaseResponseDTO dto = new TestCaseResponseDTO();
 		 dto.setTestCaseId(testcase.getTestCaseId());

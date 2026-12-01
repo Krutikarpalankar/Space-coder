@@ -14,11 +14,18 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
-   
 
 eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka/
+
 judge0:
-   base-url: https://ce.judge0.com
+  base-url: https://ce.judge0.com
+
+jwt:
+  secret: ${JWT_SECRET}
+logging:
+   level:
+     org.hibernate.SQL: DEBUG
+     org.hibernate.orm.jdbc.bind: TRACE

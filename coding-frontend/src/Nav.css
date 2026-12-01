@@ -4,6 +4,55 @@
     
 
 }
-.navbar {
+/* .navbar {
     background-color:beige;
+} */
+/* .register-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0f172a;
+    padding: 20px;
+} */
+.register-card button {
+    padding: 13px;
+    background: #748D92;
+    color: white;
+    border: 2px solid #212A31;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.register-card button:hover {
+    background: #748D92;
+}
+
+.register-card a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.register-card h2 {
+    margin-bottom: 10px;
+}
+
+.register-card p {
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+.register-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+.register-card label {
+    margin-right: 20px;
+}
+.register-card input {
+    padding: 10px;
+    margin-bottom: 15px;
 }

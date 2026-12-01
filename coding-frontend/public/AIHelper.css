@@ -1,0 +1,126 @@
+
+.ai-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+    color: #ffffff;
+    background: #1e293b;
+    border-radius: 12px;
+}
+
+.ai-container h1 {
+    color: #38bdf8;
+}
+
+.ai-controls {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.ai-controls select {
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+}
+
+.ai-code-input {
+    width: 100%;
+    min-height: 250px;
+    padding: 15px;
+    box-sizing: border-box;
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.ai-container button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.ai-container button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.ai-result {
+    margin-top: 25px;
+    padding: 20px;
+    background: #0f172a;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.ai-result pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+.monaco-container {
+    margin-top: 20px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.ai-result {
+    margin-top: 25px;
+    padding: 20px;
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 8px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.ai-result h2,
+.ai-result h3 {
+    color: #38bdf8;
+    margin-top: 20px;
+}
+
+.ai-result pre {
+    background: #020617;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.ai-result code {
+    background: #334155;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+.ai-result pre code {
+    background: transparent;
+    padding: 0;
+}
+
+.ai-result ul,
+.ai-result ol {
+    padding-left: 25px;
+}
+.ai-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ai-buttons button {
+    margin-top: 15px;
+}
+
+.ai-result button {
+    margin-bottom: 15px;
+}

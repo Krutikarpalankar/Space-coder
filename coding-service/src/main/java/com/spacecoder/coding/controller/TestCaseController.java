@@ -11,7 +11,7 @@ import com.spacecoder.coding.service.TestCaseService;
 
 @RestController
 @RequestMapping("/api/coding/testcases")
-@CrossOrigin(origins = "http://localhost:5173")
+//@CrossOrigin(origins = "http://localhost:5173")
 public class TestCaseController {
 
     @Autowired

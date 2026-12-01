@@ -1,0 +1,42 @@
+
+.login-card button {
+    padding: 13px;
+    background: #748D92;
+    color: white;
+    border: 2px solid #212A31;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.login-card button:hover {
+    background: #748D92;
+}
+
+.login-card a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.login-card h2 {
+    margin-bottom: 10px;
+}
+
+.login-card p {
+    color: #212A31;
+    margin-bottom: 20px;
+}
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+.login-card label {
+    margin-right: 20px;
+}
+.login-card input {
+    padding: 10px;
+    margin-bottom: 15px;
+}

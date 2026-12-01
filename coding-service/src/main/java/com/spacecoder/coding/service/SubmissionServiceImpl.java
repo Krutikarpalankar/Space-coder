@@ -17,7 +17,8 @@ import com.spacecoder.coding.repository.problemRepository;
 import com.spacecoder.coding.dto.Judge0RequestDTO;
 import com.spacecoder.coding.dto.Judge0ResponseDTO;
 import java.time.LocalDateTime;
-
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 @Service
 public class SubmissionServiceImpl implements SubmissionService {
 
@@ -55,7 +56,7 @@ public class SubmissionServiceImpl implements SubmissionService {
 
         Submissions submission = new Submissions();
 
-        submission.setSubmissionId(dto.getSubmissionId());
+//        submission.setSubmissionId(dto.getSubmissionId());
         submission.setUserId(dto.getUserId());
         submission.setProblem(problem);
         submission.setSourceCode(dto.getSourceCode());
@@ -152,28 +153,37 @@ public class SubmissionServiceImpl implements SubmissionService {
 
         return convertToDTO(savedSubmission);
     }
+//    @Override
+//    public SubmissionResponseDTO getSubmission(Long submissionId) {
+//
+//        Submissions submission = srepo.findById(submissionId).orElse(null);
+//
+//        if (submission == null) {
+//            return null;
+//        }
+//        
+//
+//        return convertToDTO(submission);
+//    }
     @Override
-    public SubmissionResponseDTO getSubmission(Long submissionId) {
+    public SubmissionResponseDTO getSubmission(Long submissionId, Long userId) {
 
-        Submissions submission = srepo.findById(submissionId).orElse(null);
-
-        if (submission == null) {
-            return null;
-        }
-        
+        Submissions submission = srepo
+                .findBySubmissionIdAndUserId(submissionId, userId)
+                .orElseThrow(() -> new RuntimeException(
+                        "Submission not found or access denied"));
 
         return convertToDTO(submission);
     }
-
-    @Override
-    public List<SubmissionResponseDTO> getAllSubmissions() {
-
-        return srepo.findAll()
-                .stream()
-                .map(this::convertToDTO)
-                .collect(Collectors.toList());
-    }
- 
+   
+//    public List<SubmissionResponseDTO> getAllSubmissions() {
+//
+//        return srepo.findAll()
+//                .stream()
+//                .map(this::convertToDTO)
+//                .collect(Collectors.toList());
+//    }
+// 
     private SubmissionResponseDTO convertToDTO(Submissions submission) {
 
         SubmissionResponseDTO dto = new SubmissionResponseDTO();
@@ -195,15 +205,33 @@ public class SubmissionServiceImpl implements SubmissionService {
 
         return dto;
     }
-    
-        @Override
-    public void deleteSubmission(Long submissionId) {
+    @Override
+    public List<SubmissionResponseDTO> getAllSubmissions(Long userId) {
 
-        if (!srepo.existsById(submissionId)) {
-            throw new RuntimeException("Submission not found");
-        }
+        return srepo.findByUserId(userId)
+                .stream()
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
+    }
+   
+//        @Override
+//    public void deleteSubmission(Long submissionId) {
+//
+//        if (!srepo.existsById(submissionId)) {
+//            throw new RuntimeException("Submission not found");
+//        }
+//
+//        srepo.deleteById(submissionId);
+//    }
+    @Override
+    public void deleteSubmission(Long submissionId, Long userId) {
 
-        srepo.deleteById(submissionId);
+        Submissions submission = srepo
+                .findBySubmissionIdAndUserId(submissionId, userId)
+                .orElseThrow(() -> new RuntimeException(
+                        "Submission not found or access denied"));
+
+        srepo.delete(submission);
     }
     //language 
     private Integer getLanguageId(String language) {

@@ -14,11 +14,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.spacecoder.coding.entity.Problems;
 import com.spacecoder.coding.service.ProblemsService;
-import org.springframework.web.bind.annotation.CrossOrigin;
+//import org.springframework.web.bind.annotation.CrossOrigin;
 
 @RestController
 @RequestMapping("/api/coding/problems")
-@CrossOrigin(origins = "http://localhost:5173")
+//@CrossOrigin(origins = "http://localhost:5173")
 public class ProblemController {
 	@Autowired
 	ProblemsService pservice;

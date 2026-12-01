@@ -2,7 +2,7 @@ package com.spacecoder.coding.entity;
 
 import java.time.LocalDateTime;
 
-import org.springframework.beans.factory.parsing.Problem;
+
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -12,14 +12,16 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Column;
 import jakarta.persistence.PrePersist;
 import lombok.Data;
-
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 @Entity
 @Data
 @Table(name = "submissions")
 public class Submissions{
 
-    @Id
-    private Long submissionId;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long submissionId;
 
     private Long userId;
    

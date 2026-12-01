@@ -9,7 +9,7 @@ import com.spacecoder.coding.service.CodeExecutionService;
 
 @RestController
 @RequestMapping("/api/coding/execute")
-@CrossOrigin(origins = "http://localhost:5173")
+//@CrossOrigin(origins = "http://localhost:5173")
 public class CodeExecutionController {
 
     @Autowired

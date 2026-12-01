@@ -22,3 +22,34 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Eclipse / Spring Tool Suite
+.metadata/
+.settings/
+.project
+.classpath
+
+# Java build files
+target/
+build/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local IDE files
+*.launch
+# Eclipse / Spring Tool Suite
+.metadata/
+.settings/
+.project
+.classpath
+
+# Java build files
+target/
+build/
+
+# Environment files
+.env
+.env.*
+!.env.example

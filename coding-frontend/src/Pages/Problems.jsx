@@ -21,7 +21,7 @@ const Problems = () => {
   return (
     <div className="problems-container">
       <h1>Problems</h1>
-
+       <p>Total problems: {problems.length}</p>
        {problems.map((problem) => (
                 <div className="card p-3 mb-3" key={problem.probId}>
 

@@ -37,8 +37,13 @@ const SubmissionResult = () => {
 
             <p><strong>Submission ID:</strong> {submission.submissionId}</p>
 
-            <p><strong>Problem ID:</strong> {submission.probId}</p>
-            <p><strong>Problem Title:</strong> {submission.probTitle}</p>
+            <p>
+    <strong>Problem ID:</strong> {submission.probId}
+</p>
+
+<p>
+    <strong>Problem Title:</strong> {submission.probTitle}
+</p>
             
             <p><strong>Language:</strong> {submission.language}</p>
 
